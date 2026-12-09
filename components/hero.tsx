@@ -29,7 +29,7 @@ const technologies = [
 const stats = [
   {
     icon: Trophy,
-    value: "2×",
+    value: "1×",
     label: "Hackathon Winner",
   },
   {
