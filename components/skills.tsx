@@ -7,7 +7,9 @@ import {
   BrainCircuit,
   Database,
   Wrench,
+  Code2,
   ArrowUpRight,
+  Layers,
   type LucideIcon,
 } from "lucide-react"
 
@@ -24,7 +26,62 @@ type SkillCategory = {
 }
 
 // ==========================================
-// TECHNICAL SKILLS
+// CORE TECHNOLOGIES
+// ==========================================
+
+const coreTechnologies = [
+  {
+    name: "Python",
+    symbol: "PY",
+    color: "#3776AB",
+    description: "AI / ML & Backend",
+  },
+  {
+    name: "JavaScript",
+    symbol: "JS",
+    color: "#F7DF1E",
+    description: "Backend Development",
+  },
+  {
+    name: "Dart",
+    symbol: "DT",
+    color: "#00B4D8",
+    description: "Mobile Development",
+  },
+  {
+    name: "Flutter",
+    symbol: "FL",
+    color: "#54C5F8",
+    description: "Mobile Framework",
+  },
+  {
+    name: "Node.js",
+    symbol: "N",
+    color: "#68A063",
+    description: "Backend Runtime",
+  },
+  {
+    name: "Express.js",
+    symbol: "EX",
+    color: "#94A3B8",
+    description: "Backend Framework",
+  },
+  {
+    name: "MongoDB",
+    symbol: "DB",
+    color: "#47A248",
+    description: "NoSQL Database",
+  },
+  {
+    name: "FastAPI",
+    symbol: "FA",
+    color: "#009688",
+    description: "Python Framework",
+  },
+]
+
+// ==========================================
+// TECHNICAL SPECIALIZATIONS
 // ==========================================
 
 const skillCategories: SkillCategory[] = [
@@ -73,7 +130,7 @@ const skillCategories: SkillCategory[] = [
     title: "AI & Machine Learning",
 
     description:
-      "Building intelligent applications using machine learning, computer vision and generative AI.",
+      "Building intelligent solutions using machine learning, computer vision, speech recognition and generative AI.",
 
     icon: BrainCircuit,
 
@@ -94,14 +151,13 @@ const skillCategories: SkillCategory[] = [
     title: "Database Engineering",
 
     description:
-      "Designing efficient databases with reliable data management, indexing and transaction handling.",
+      "Designing efficient database architectures with reliable data management, indexing and transaction handling.",
 
     icon: Database,
 
     skills: [
       "MongoDB",
       "PostgreSQL",
-      "MySQL",
       "Mongoose",
       "Database Indexing",
       "Transactions",
@@ -124,7 +180,113 @@ const developmentTools = [
 ]
 
 // ==========================================
-// SKILL CARD
+// CORE TECHNOLOGY CARD
+// ==========================================
+
+function TechnologyCard({
+  technology,
+}: {
+  technology: (typeof coreTechnologies)[number]
+}) {
+  return (
+    <article
+      className="
+        group relative flex flex-col
+        items-center justify-center
+        gap-3 overflow-hidden
+        rounded-xl border border-border
+        bg-card/60 p-4 text-center
+        sm:p-5
+
+        transition-all duration-300
+
+        hover:border-primary/50
+        hover:bg-primary/5
+        hover:shadow-lg
+        hover:shadow-primary/10
+
+        motion-safe:hover:-translate-y-1
+      "
+    >
+
+      {/* HOVER GLOW */}
+
+      <div
+        aria-hidden="true"
+        className="
+          pointer-events-none
+          absolute -right-10 -top-10
+          h-28 w-28 rounded-full
+          bg-primary/10 blur-3xl
+
+          opacity-0
+          transition-opacity duration-500
+          group-hover:opacity-100
+        "
+      />
+
+      {/* TECHNOLOGY SYMBOL */}
+
+      <div
+        className="
+          relative flex h-12 w-12
+          items-center justify-center
+          rounded-xl font-mono
+          text-sm font-bold
+
+          transition-transform duration-300
+          motion-safe:group-hover:scale-110
+        "
+        style={{
+          color: technology.color,
+
+          backgroundColor:
+            `${technology.color}15`,
+
+          border:
+            `1px solid ${technology.color}30`,
+        }}
+      >
+
+        {technology.symbol}
+
+      </div>
+
+      {/* TECHNOLOGY INFORMATION */}
+
+      <div className="relative space-y-1">
+
+        <h4
+          className="
+            text-sm font-semibold
+            text-foreground sm:text-base
+          "
+        >
+
+          {technology.name}
+
+        </h4>
+
+        <p
+          className="
+            text-[11px]
+            leading-relaxed
+            text-muted-foreground
+          "
+        >
+
+          {technology.description}
+
+        </p>
+
+      </div>
+
+    </article>
+  )
+}
+
+// ==========================================
+// SKILL CATEGORY CARD
 // ==========================================
 
 function SkillCard({
@@ -163,10 +325,8 @@ function SkillCard({
         className="
           pointer-events-none
           absolute -right-16 -top-16
-          h-40 w-40
-          rounded-full
-          bg-primary/10
-          blur-3xl
+          h-40 w-40 rounded-full
+          bg-primary/10 blur-3xl
 
           opacity-0
           transition-opacity duration-500
@@ -195,8 +355,7 @@ function SkillCard({
         <Icon
           aria-hidden="true"
           className="
-            h-6 w-6
-            text-primary
+            h-6 w-6 text-primary
 
             transition-transform duration-300
             motion-safe:group-hover:scale-110
@@ -211,8 +370,7 @@ function SkillCard({
         className="
           relative mb-2
           text-xl font-bold
-          tracking-tight
-          text-foreground
+          tracking-tight text-foreground
 
           transition-colors duration-300
           group-hover:text-primary
@@ -256,8 +414,8 @@ function SkillCard({
               rounded-md
               border border-transparent
               bg-secondary
-
               px-3 py-1
+
               text-xs font-medium
               text-secondary-foreground
 
@@ -292,9 +450,8 @@ export function Skills() {
       aria-labelledby="skills-heading"
 
       className="
-        relative
+        relative overflow-hidden
         scroll-mt-24
-        overflow-hidden
         px-4 py-20
         sm:px-6
       "
@@ -306,7 +463,6 @@ export function Skills() {
 
       <div
         aria-hidden="true"
-
         className="
           pointer-events-none
           absolute inset-0
@@ -317,20 +473,16 @@ export function Skills() {
         <div
           className="
             absolute -left-40 top-20
-            h-80 w-80
-            rounded-full
-            bg-primary/5
-            blur-3xl
+            h-80 w-80 rounded-full
+            bg-primary/5 blur-3xl
           "
         />
 
         <div
           className="
             absolute -right-40 bottom-10
-            h-80 w-80
-            rounded-full
-            bg-accent/5
-            blur-3xl
+            h-80 w-80 rounded-full
+            bg-accent/5 blur-3xl
           "
         />
 
@@ -381,8 +533,7 @@ export function Skills() {
 
           <div
             className="
-              h-1 w-12
-              rounded-full
+              h-1 w-12 rounded-full
               bg-gradient-to-r
               from-primary to-accent
             "
@@ -407,24 +558,94 @@ export function Skills() {
         </div>
 
         {/* ========================================== */}
-        {/* TECHNICAL SKILLS GRID */}
+        {/* CORE TECHNOLOGIES */}
         {/* ========================================== */}
 
-        <div
-          className="
-            grid grid-cols-1
-            gap-5
-            md:grid-cols-2
-            lg:gap-6
-          "
-        >
+        <div className="mb-12">
 
-          {skillCategories.map((category) => (
-            <SkillCard
-              key={category.id}
-              category={category}
+          {/* SUBSECTION HEADER */}
+
+          <div className="mb-5 flex items-center gap-3">
+
+            <Code2
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 text-primary"
             />
-          ))}
+
+            <h3 className="text-lg font-semibold">
+
+              Core Technologies
+
+            </h3>
+
+            <div className="h-px flex-1 bg-border" />
+
+          </div>
+
+          {/* TECHNOLOGY GRID */}
+
+          <div
+            className="
+              grid grid-cols-2 gap-3
+              md:grid-cols-4
+              lg:gap-4
+            "
+          >
+
+            {coreTechnologies.map((technology) => (
+              <TechnologyCard
+                key={technology.name}
+                technology={technology}
+              />
+            ))}
+
+          </div>
+
+        </div>
+
+        {/* ========================================== */}
+        {/* TECHNICAL SPECIALIZATIONS */}
+        {/* ========================================== */}
+
+        <div className="mb-8">
+
+          {/* SUBSECTION HEADER */}
+
+          <div className="mb-5 flex items-center gap-3">
+
+            <Layers
+              aria-hidden="true"
+              className="h-5 w-5 shrink-0 text-primary"
+            />
+
+            <h3 className="text-lg font-semibold">
+
+              Technical Specializations
+
+            </h3>
+
+            <div className="h-px flex-1 bg-border" />
+
+          </div>
+
+          {/* SKILL CATEGORY GRID */}
+
+          <div
+            className="
+              grid grid-cols-1 gap-5
+              md:grid-cols-2
+              lg:gap-6
+            "
+          >
+
+            {skillCategories.map((category) => (
+              <SkillCard
+                key={category.id}
+                category={category}
+              />
+            ))}
+
+          </div>
 
         </div>
 
@@ -434,7 +655,7 @@ export function Skills() {
 
         <div
           className="
-            mt-8
+            relative overflow-hidden
             rounded-2xl
             border border-border
             bg-card/40
@@ -445,7 +666,21 @@ export function Skills() {
           "
         >
 
-          <div className="mb-5 flex items-center gap-3">
+          {/* BACKGROUND GLOW */}
+
+          <div
+            aria-hidden="true"
+            className="
+              pointer-events-none
+              absolute -right-20 -top-20
+              h-48 w-48 rounded-full
+              bg-primary/5 blur-3xl
+            "
+          />
+
+          {/* TOOLS HEADER */}
+
+          <div className="relative mb-5 flex items-center gap-3">
 
             <div
               className="
@@ -465,7 +700,7 @@ export function Skills() {
 
             </div>
 
-            <div>
+            <div className="space-y-1">
 
               <h3 className="font-semibold text-foreground">
 
@@ -473,7 +708,7 @@ export function Skills() {
 
               </h3>
 
-              <p className="mt-1 text-xs text-muted-foreground">
+              <p className="text-xs text-muted-foreground">
 
                 Development, testing and deployment.
 
@@ -483,7 +718,9 @@ export function Skills() {
 
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          {/* TOOL BADGES */}
+
+          <div className="relative flex flex-wrap gap-2">
 
             {developmentTools.map((tool) => (
               <Badge
@@ -496,16 +733,16 @@ export function Skills() {
                   rounded-md
                   border-border
                   bg-secondary/40
-
                   px-3 py-1.5
+
                   text-xs font-medium
                   text-muted-foreground
 
                   transition-colors duration-200
 
                   hover:border-primary/40
-                  hover:text-primary
                   hover:bg-primary/10
+                  hover:text-primary
                 "
               >
 
@@ -531,8 +768,8 @@ export function Skills() {
               group inline-flex
               items-center gap-2
               rounded-lg
-
               px-4 py-2.5
+
               text-sm font-medium
               text-muted-foreground
 
@@ -550,6 +787,7 @@ export function Skills() {
             Explore my projects
 
             <ArrowUpRight
+              aria-hidden="true"
               className="
                 h-4 w-4
                 transition-transform duration-300
