@@ -26,7 +26,7 @@ const specializations = [
     title: "Backend Engineering",
     description:
       "Building scalable APIs, secure authentication, real-time systems, and optimized databases.",
-    technologies: ["Node.js", "FastAPI", "MongoDB", "PostgreSQL"],
+    technologies: ["Node.js", "FastAPI", "MongoDB","Express"],
   },
   {
     icon: BrainCircuit,
@@ -47,7 +47,7 @@ const specializations = [
     title: "Full-Stack Development",
     description:
       "Developing modern, responsive web applications with maintainable frontend and backend architectures.",
-    technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS"],
+    technologies: ["React","TypeScript", "Tailwind CSS"],
   },
 ]
 
@@ -63,7 +63,7 @@ const stats = [
   },
   {
     icon: Trophy,
-    value: "2×",
+    value: "1×",
     label: "Hackathon Winner",
   },
   {
