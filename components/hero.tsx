@@ -274,7 +274,7 @@ export function Hero() {
                     <span className="text-blue-300">
                       hackathonWins:{" "}
                     </span>
-                    <span className="text-yellow-400">2</span>
+                    <span className="text-yellow-400">1</span>
                     <span className="text-gray-300">,</span>
                   </p>
 
