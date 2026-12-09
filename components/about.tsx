@@ -173,11 +173,11 @@ export function About() {
 
               <div>
                 <h3 className="font-semibold text-foreground">
-                  2× Hackathon Winner
+                  1× Hackathon Winner
                 </h3>
 
                 <p className="mt-1 text-xs text-muted-foreground">
-                  OpenAI DevDay Exchange & Jimma Cursor Hackathon
+                  OpenAI DevDay Exchange 
                 </p>
               </div>
             </div>
