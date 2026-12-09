@@ -56,9 +56,7 @@ const projects: Project[] = [
   {
     id: "visionvoice-ai",
     image: "/visionvoice-ai..jpg",
-
     title: "VisionVoice-AI",
-
     subtitle: "AI-Powered Accessibility Assistant",
 
     description:
@@ -82,9 +80,7 @@ const projects: Project[] = [
   {
     id: "smartguard-ai",
     image: "/smartguard-ai..jpg",
-
     title: "SmartGuard AI",
-
     subtitle: "Intelligent Security & Surveillance",
 
     description:
@@ -106,9 +102,7 @@ const projects: Project[] = [
   {
     id: "wholebody-ai",
     image: "/Wholebody-ai.png",
-
     title: "WholeBody AI",
-
     subtitle: "AI-Assisted Healthcare Platform",
 
     description:
@@ -132,9 +126,7 @@ const projects: Project[] = [
   {
     id: "hahu-marketplace",
     image: "/hahu-marketplace..jpg",
-
     title: "HaHu Marketplace",
-
     subtitle: "Secure Second-Hand Marketplace",
 
     description:
@@ -167,9 +159,7 @@ const projects: Project[] = [
   {
     id: "telegram-bingo",
     image: "/telegram-bingo.png",
-
     title: "Telegram Bingo",
-
     subtitle: "Real-Time Multiplayer Game Backend",
 
     description:
@@ -193,9 +183,7 @@ const projects: Project[] = [
   {
     id: "ai-traffic-management",
     image: "/ai-traffic.png",
-
     title: "Bahir Dar AI Traffic Management",
-
     subtitle: "Intelligent Traffic Management",
 
     description:
@@ -218,9 +206,7 @@ const projects: Project[] = [
   {
     id: "ethio-kids",
     image: "/ethio-kids..png",
-
     title: "ETHIO-Kids",
-
     subtitle: "AI-Powered Educational Social Media",
 
     description:
@@ -257,9 +243,7 @@ const projects: Project[] = [
   {
     id: "farmer-rent-tool",
     image: "/farmer-rent-tool..png",
-
     title: "Farmer Rent Tool",
-
     subtitle: "Agricultural Equipment Marketplace",
 
     description:
@@ -338,7 +322,7 @@ function ProjectRibbon({
 
   const wake = useRef<(() => void) | null>(null)
 
-  // Update the target when scroll progress changes
+  // Update animation target
 
   useEffect(() => {
     target.current = progress
@@ -435,8 +419,7 @@ function ProjectRibbon({
         const portrait =
           photo.naturalHeight > photo.naturalWidth
 
-        // Portrait images remain fully visible
-        // Landscape images fill the texture
+        // Keep mobile screenshots fully visible
 
         const scale = portrait
           ? Math.min(
@@ -474,7 +457,7 @@ function ProjectRibbon({
       } else {
 
         // ==========================================
-        // FALLBACK PLACEHOLDER
+        // IMAGE FALLBACK PLACEHOLDER
         // ==========================================
 
         const glow = g.createRadialGradient(
@@ -520,10 +503,12 @@ function ProjectRibbon({
 
         g.globalAlpha = 1
 
-        // Code icon
+        // Code symbol
 
         g.textAlign = "center"
+
         g.fillStyle = primary
+
         g.font = "600 65px monospace"
 
         g.fillText(
@@ -535,7 +520,9 @@ function ProjectRibbon({
         // Project title
 
         g.fillStyle = foreground
-        g.font = "bold 36px system-ui, sans-serif"
+
+        g.font =
+          "bold 36px system-ui, sans-serif"
 
         g.fillText(
           project.title,
@@ -547,7 +534,9 @@ function ProjectRibbon({
         // Project subtitle
 
         g.fillStyle = muted
-        g.font = "24px system-ui, sans-serif"
+
+        g.font =
+          "24px system-ui, sans-serif"
 
         g.fillText(
           project.subtitle,
@@ -557,7 +546,10 @@ function ProjectRibbon({
         )
       }
 
-      textures.set(project.id, texture)
+      textures.set(
+        project.id,
+        texture
+      )
     }
 
     // ==========================================
@@ -623,7 +615,7 @@ function ProjectRibbon({
       }[] = []
 
       // ==========================================
-      // CREATE CONTINUOUS IMAGE STRIPS
+      // CREATE CURVED IMAGE STRIPS
       // ==========================================
 
       for (
@@ -678,7 +670,7 @@ function ProjectRibbon({
         }
       }
 
-      // Draw rear surfaces first
+      // Render rear surfaces first
 
       pieces.sort(
         (a, b) => a.depth - b.depth
@@ -688,7 +680,7 @@ function ProjectRibbon({
         TEXTURE_W / SLICES
 
       // ==========================================
-      // RENDER CURVED PROJECT IMAGES
+      // RENDER CONTINUOUS RIBBON
       // ==========================================
 
       for (const piece of pieces) {
@@ -711,6 +703,7 @@ function ProjectRibbon({
           bandHeight / 2
 
         const dx = x1 - x0
+
         const dy = y1 - y0
 
         if (Math.abs(dx) < 0.12) {
@@ -728,7 +721,7 @@ function ProjectRibbon({
           y0
         )
 
-        // Rear image visibility
+        // Improve rear image visibility
 
         ctx.globalAlpha =
           piece.depth >= 0
@@ -736,7 +729,7 @@ function ProjectRibbon({
             : 0.42 +
               0.18 * (1 + piece.depth)
 
-        // Prevent gaps between image strips
+        // Prevent gaps between strips
 
         const overlap = Math.min(
           0.20,
@@ -745,17 +738,25 @@ function ProjectRibbon({
 
         ctx.drawImage(
           piece.tex,
+
           piece.strip * sourceWidth,
+
           0,
+
           sourceWidth,
+
           TEXTURE_H,
+
           -overlap / 2,
+
           0,
+
           1 + overlap,
+
           1
         )
 
-        // Light depth shading
+        // Natural depth shading
 
         if (piece.depth >= 0) {
           ctx.globalAlpha =
@@ -763,7 +764,12 @@ function ProjectRibbon({
 
           ctx.fillStyle = "#000000"
 
-          ctx.fillRect(0, 0, 1, 1)
+          ctx.fillRect(
+            0,
+            0,
+            1,
+            1
+          )
         }
 
         ctx.restore()
@@ -776,13 +782,12 @@ function ProjectRibbon({
       ctx.globalCompositeOperation =
         "destination-in"
 
-      const fade =
-        ctx.createLinearGradient(
-          0,
-          0,
-          0,
-          height
-        )
+      const fade = ctx.createLinearGradient(
+        0,
+        0,
+        0,
+        height
+      )
 
       fade.addColorStop(
         0,
@@ -838,7 +843,9 @@ function ProjectRibbon({
       current =
         media.matches ||
         Math.abs(delta) < 0.001
+
           ? target.current
+
           : current +
             delta *
               (
@@ -849,8 +856,9 @@ function ProjectRibbon({
       draw()
 
       if (
-        Math.abs(target.current - current) >
-        0.001
+        Math.abs(
+          target.current - current
+        ) > 0.001
       ) {
         raf = requestAnimationFrame(tick)
       } else {
@@ -898,7 +906,7 @@ function ProjectRibbon({
     }
 
     // ==========================================
-    // AUTOMATIC IMAGE LOADING
+    // AUTOMATIC PROJECT IMAGE LOADING
     // ==========================================
 
     items.forEach((project) => {
@@ -921,8 +929,8 @@ function ProjectRibbon({
         ]),
       ]
 
-      // Support different image extensions and
-      // single-dot/double-dot filenames
+      // Support single dots, double dots and
+      // different image extensions
 
       const candidates = [
         ...new Set([
@@ -956,7 +964,8 @@ function ProjectRibbon({
           return
         }
 
-        const photo = new window.Image()
+        const photo =
+          new window.Image()
 
         photo.onload = () => {
           if (disposed) return
@@ -966,10 +975,14 @@ function ProjectRibbon({
             !photo.naturalHeight
           ) {
             tryNext()
+
             return
           }
 
-          loaded.set(project.id, photo)
+          loaded.set(
+            project.id,
+            photo
+          )
 
           makeTexture(project)
 
@@ -994,7 +1007,7 @@ function ProjectRibbon({
     observer.observe(canvas)
 
     // ==========================================
-    // DARK AND LIGHT THEME SUPPORT
+    // DARK / LIGHT THEME SUPPORT
     // ==========================================
 
     const themeObserver =
@@ -1109,14 +1122,18 @@ export function Projects() {
     filtered[selectedIndex]
 
   // ==========================================
-  // FIX 1: RESPONSIVE SCROLL ANIMATION
-  // Supports shorter desktop viewports.
-  // No minimum-height restriction.
+  // IMPORTANT FIX:
+  // ZOOM-INDEPENDENT SCROLL ANIMATION
+  //
+  // No minimum width restriction
+  // No minimum height restriction
+  // Supports narrow desktop viewports
+  // Supports mobile scrolling
   // ==========================================
 
   useEffect(() => {
     const mq = window.matchMedia(
-      "(min-width: 768px) and (prefers-reduced-motion: no-preference)"
+      "(prefers-reduced-motion: no-preference)"
     )
 
     const update = () => {
@@ -1207,7 +1224,7 @@ export function Projects() {
   }, [scrollMode, count, filter])
 
   // ==========================================
-  // PROJECT NAVIGATION
+  // NAVIGATE TO PROJECT
   // ==========================================
 
   function goTo(index: number) {
@@ -1217,7 +1234,10 @@ export function Projects() {
       count - 1
     )
 
-    if (scrollMode && track.current) {
+    if (
+      scrollMode &&
+      track.current
+    ) {
       const top =
         window.scrollY +
         track.current
@@ -1232,13 +1252,15 @@ export function Projects() {
 
         behavior: "smooth",
       })
+
     } else {
+
       setProgress(next)
     }
   }
 
   // ==========================================
-  // CHANGE CATEGORY
+  // CHANGE PROJECT CATEGORY
   // ==========================================
 
   function changeFilter(next: Filter) {
@@ -1265,21 +1287,26 @@ export function Projects() {
     }
 
     setProgress(0)
+
     setFilter(next)
   }
 
   // ==========================================
-  // PROJECTS SECTION
+  // PROJECT SECTION UI
   // ==========================================
 
   return (
     <section
       id="projects"
+
+      data-scroll-mode={
+        scrollMode ? "enabled" : "manual"
+      }
+
       className="
         relative
         scroll-mt-24
-        px-4 py-20
-        sm:px-6
+        px-4 py-20 sm:px-6
       "
     >
 
@@ -1298,39 +1325,51 @@ export function Projects() {
               tracking-widest text-primary
             "
           >
+
             <span>03</span>
 
             <span className="h-px w-10 bg-primary/50" />
 
             Selected Work
+
           </div>
 
           <h2
             className="
-              text-3xl font-bold tracking-tight
-              sm:text-4xl
+              text-3xl font-bold
+              tracking-tight sm:text-4xl
             "
           >
+
             Projects
-            <span className="text-primary">.</span>
+
+            <span className="text-primary">
+              .
+            </span>
+
           </h2>
 
           <div
             className="
               h-1 w-12 rounded-full
-              bg-gradient-to-r from-primary to-accent
+              bg-gradient-to-r
+              from-primary to-accent
             "
           />
 
           <p
             className="
               max-w-2xl text-base
-              leading-relaxed text-muted-foreground
+              leading-relaxed
+              text-muted-foreground
             "
           >
-            Explore my work across artificial intelligence,
-            backend engineering, mobile development and
-            full-stack applications.
+
+            Explore my work across artificial
+            intelligence, backend engineering,
+            mobile development and full-stack
+            applications.
+
           </p>
 
         </div>
@@ -1339,14 +1378,27 @@ export function Projects() {
         {/* SCROLL TRACK */}
         {/* ========================================== */}
 
-        <div ref={track}>
+        <div
+          ref={track}
+          className="relative"
+        >
+
+          {/* ========================================== */}
+          {/* IMPORTANT FIX: STICKY CONTAINER */}
+          {/* ========================================== */}
 
           <div
             className={
               scrollMode
-                ? "sticky top-[88px]"
+                ? "sticky"
                 : "relative"
             }
+
+            style={{
+              top: scrollMode
+                ? STICKY_TOP
+                : undefined,
+            }}
           >
 
             {/* ========================================== */}
@@ -1356,7 +1408,10 @@ export function Projects() {
             <div
               role="group"
               aria-label="Filter projects"
-              className="mb-2 flex flex-wrap gap-2"
+
+              className="
+                mb-2 flex flex-wrap gap-2
+              "
             >
 
               {filters.map((item) => (
@@ -1365,14 +1420,19 @@ export function Projects() {
 
                   type="button"
 
-                  aria-pressed={filter === item}
+                  aria-pressed={
+                    filter === item
+                  }
 
-                  onClick={() => changeFilter(item)}
+                  onClick={() =>
+                    changeFilter(item)
+                  }
 
                   className={`
                     rounded-lg border
                     px-3.5 py-2
                     text-sm font-medium
+
                     transition-colors
 
                     focus-visible:outline-none
@@ -1381,25 +1441,29 @@ export function Projects() {
 
                     ${
                       filter === item
+
                         ? "border-primary bg-primary text-primary-foreground"
+
                         : "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-primary"
                     }
                   `}
                 >
+
                   {item}
+
                 </button>
               ))}
 
             </div>
 
             {/* ========================================== */}
-            {/* FIX 2: RESPONSIVE TWO-COLUMN LAYOUT */}
-            {/* Activates at 768px instead of 1024px */}
+            {/* RESPONSIVE PROJECT LAYOUT */}
             {/* ========================================== */}
 
             <div
               className="
                 grid items-center gap-6
+
                 md:grid-cols-[minmax(0,1.4fr)_minmax(0,0.8fr)]
                 md:gap-8
               "
@@ -1434,7 +1498,9 @@ export function Projects() {
                             "ArrowRight",
                             "ArrowDown",
                           ].includes(event.key)
+
                             ? 1
+
                             : -1
                         )
                     )
@@ -1442,7 +1508,8 @@ export function Projects() {
                 }}
 
                 onTouchStart={(event) => {
-                  const point = event.touches[0]
+                  const point =
+                    event.touches[0]
 
                   touch.current = {
                     x: point.clientX,
@@ -1455,7 +1522,8 @@ export function Projects() {
                 }}
 
                 onTouchEnd={(event) => {
-                  const start = touch.current
+                  const start =
+                    touch.current
 
                   touch.current = null
 
@@ -1483,12 +1551,14 @@ export function Projects() {
 
                 className="
                   relative isolate
-                  flex items-center justify-center
-                  min-w-0
+                  flex min-w-0
+                  items-center justify-center
 
-                  h-[420px]
-                  sm:h-[560px]
-                  md:h-[clamp(280px,calc(100dvh-165px),680px)]
+                  h-[clamp(160px,38dvh,420px)]
+
+                  sm:h-[clamp(200px,40dvh,480px)]
+
+                  md:h-[clamp(220px,calc(100dvh_-_165px),680px)]
 
                   touch-pan-y
                   outline-none
@@ -1504,21 +1574,26 @@ export function Projects() {
 
                 <div
                   aria-hidden="true"
+
                   className="
-                    pointer-events-none absolute inset-0
+                    pointer-events-none
+                    absolute inset-0
+
                     bg-[radial-gradient(ellipse_at_center,rgba(0,185,195,0.08),transparent_65%)]
                   "
                 />
 
                 {/* ========================================== */}
-                {/* CONTINUOUS 3D RIBBON */}
+                {/* CONTINUOUS 3D SPIRAL */}
                 {/* ========================================== */}
 
                 <div className="absolute inset-0">
 
                   <ProjectRibbon
                     key={filter}
+
                     items={filtered}
+
                     progress={progress}
                   />
 
@@ -1530,15 +1605,20 @@ export function Projects() {
 
                 <span
                   className="
-                    pointer-events-none absolute
-                    inset-x-0 bottom-1
+                    pointer-events-none
+                    absolute inset-x-0 bottom-1
+
                     text-center text-xs
                     text-muted-foreground
                   "
                 >
+
                   {scrollMode
+
                     ? "Scroll down to explore projects"
+
                     : "Swipe or use the arrows to explore"}
+
                 </span>
 
               </div>
@@ -1555,16 +1635,22 @@ export function Projects() {
                 "
               >
 
-                {/* ACCESSIBILITY */}
+                {/* ACCESSIBILITY STATUS */}
 
                 <p
                   className="sr-only"
+
                   role="status"
+
                   aria-atomic="true"
                 >
+
                   Project {selectedIndex + 1}
+
                   {" "}of {count}:
+
                   {" "}{selected.title}
+
                 </p>
 
                 {/* ========================================== */}
@@ -1576,6 +1662,7 @@ export function Projects() {
 
                   className="
                     space-y-4
+
                     motion-safe:animate-in
                     motion-safe:fade-in
                     motion-safe:slide-in-from-bottom-2
@@ -1593,21 +1680,32 @@ export function Projects() {
                         tracking-widest text-primary
                       "
                     >
+
                       {String(
                         selectedIndex + 1
                       ).padStart(2, "0")}
 
                       {" / "}
 
-                      {String(count).padStart(2, "0")}
+                      {String(count).padStart(
+                        2,
+                        "0"
+                      )}
+
                     </span>
 
                     {selected.status && (
                       <Badge
                         variant="outline"
-                        className="border-border text-muted-foreground"
+
+                        className="
+                          border-border
+                          text-muted-foreground
+                        "
                       >
+
                         {selected.status}
+
                       </Badge>
                     )}
 
@@ -1625,16 +1723,21 @@ export function Projects() {
                         tracking-wider text-primary
                       "
                     >
+
                       {selected.subtitle}
+
                     </p>
 
                     <h3
                       className="
-                        text-2xl font-bold tracking-tight
+                        text-2xl font-bold
+                        tracking-tight
                         text-foreground sm:text-3xl
                       "
                     >
+
                       {selected.title}
+
                     </h3>
 
                   </div>
@@ -1646,10 +1749,13 @@ export function Projects() {
                   <p
                     className="
                       text-sm leading-relaxed
-                      text-muted-foreground sm:text-base
+                      text-muted-foreground
+                      sm:text-base
                     "
                   >
+
                     {selected.description}
+
                   </p>
 
                   {/* ========================================== */}
@@ -1667,13 +1773,18 @@ export function Projects() {
                         className="
                           rounded-md bg-secondary
                           px-2.5 py-1
-                          text-xs text-secondary-foreground
+                          text-xs
+                          text-secondary-foreground
+
                           transition-colors
+
                           hover:bg-primary/10
                           hover:text-primary
                         "
                       >
+
                         {tech}
+
                       </Badge>
                     ))}
 
@@ -1685,12 +1796,14 @@ export function Projects() {
 
                   <div className="flex flex-wrap items-center gap-2 pt-1">
 
-                    {/* SOURCE CODE / BACKEND */}
+                    {/* BACKEND / SOURCE CODE */}
 
                     {selected.github && (
                       <Button
                         asChild
+
                         variant="outline"
+
                         size="sm"
 
                         className="
@@ -1699,17 +1812,23 @@ export function Projects() {
                           hover:text-primary
                         "
                       >
+
                         <a
                           href={selected.github}
+
                           target="_blank"
+
                           rel="noopener noreferrer"
                         >
+
                           <Github className="h-4 w-4" />
 
                           {selected.frontendGithub
                             ? "Backend"
                             : "Code"}
+
                         </a>
+
                       </Button>
                     )}
 
@@ -1718,7 +1837,9 @@ export function Projects() {
                     {selected.frontendGithub && (
                       <Button
                         asChild
+
                         variant="outline"
+
                         size="sm"
 
                         className="
@@ -1727,15 +1848,21 @@ export function Projects() {
                           hover:text-primary
                         "
                       >
+
                         <a
                           href={selected.frontendGithub}
+
                           target="_blank"
+
                           rel="noopener noreferrer"
                         >
+
                           <Github className="h-4 w-4" />
 
                           Frontend
+
                         </a>
+
                       </Button>
                     )}
 
@@ -1744,29 +1871,38 @@ export function Projects() {
                     {selected.demo && (
                       <Button
                         asChild
+
                         size="sm"
 
                         className="
                           gap-2 bg-primary
                           text-primary-foreground
+
                           hover:bg-primary/90
                           hover:shadow-lg
                           hover:shadow-primary/20
                         "
                       >
+
                         <a
                           href={selected.demo}
+
                           target="_blank"
+
                           rel="noopener noreferrer"
                         >
+
                           <ExternalLink className="h-4 w-4" />
 
-                          {selected.demoLabel || "Live Demo"}
+                          {selected.demoLabel ||
+                            "Live Demo"}
+
                         </a>
+
                       </Button>
                     )}
 
-                    {/* PRIVATE PROJECT */}
+                    {/* PRIVATE REPOSITORY */}
 
                     {selected.privateRepo && (
                       <span
@@ -1775,9 +1911,11 @@ export function Projects() {
                           text-xs text-muted-foreground
                         "
                       >
+
                         <Lock className="h-4 w-4 text-primary" />
 
                         Private repository
+
                       </span>
                     )}
 
@@ -1787,8 +1925,12 @@ export function Projects() {
                       !selected.frontendGithub &&
                       !selected.demo &&
                       !selected.privateRepo && (
+
                         <span className="text-xs text-muted-foreground">
-                          Public project links not yet available
+
+                          Public project links
+                          not yet available
+
                         </span>
                       )}
 
@@ -1814,10 +1956,14 @@ export function Projects() {
 
                     <Button
                       type="button"
+
                       variant="outline"
+
                       size="icon"
 
-                      disabled={selectedIndex === 0}
+                      disabled={
+                        selectedIndex === 0
+                      }
 
                       aria-label="Previous project"
 
@@ -1827,17 +1973,22 @@ export function Projects() {
 
                       className="
                         h-10 w-10 rounded-full
+
                         hover:border-primary
                         hover:text-primary
                         hover:bg-primary/10
                       "
                     >
+
                       <ArrowLeft className="h-4 w-4" />
+
                     </Button>
 
                     <Button
                       type="button"
+
                       variant="outline"
+
                       size="icon"
 
                       disabled={
@@ -1852,12 +2003,15 @@ export function Projects() {
 
                       className="
                         h-10 w-10 rounded-full
+
                         hover:border-primary
                         hover:text-primary
                         hover:bg-primary/10
                       "
                     >
+
                       <ArrowRight className="h-4 w-4" />
+
                     </Button>
 
                   </div>
@@ -1868,6 +2022,7 @@ export function Projects() {
 
                   <div
                     role="group"
+
                     aria-label="Choose project"
 
                     className="
@@ -1879,20 +2034,26 @@ export function Projects() {
                     {filtered.map((project, index) => (
                       <button
                         key={project.id}
+
                         type="button"
 
-                        aria-label={`Show ${project.title}`}
+                        aria-label={
+                          `Show ${project.title}`
+                        }
 
                         aria-pressed={
                           selectedIndex === index
                         }
 
-                        onClick={() => goTo(index)}
+                        onClick={() =>
+                          goTo(index)
+                        }
 
                         className="
                           group flex h-7 w-5
                           items-center justify-center
                           rounded
+
                           focus-visible:outline-none
                           focus-visible:ring-2
                           focus-visible:ring-primary
@@ -1906,7 +2067,9 @@ export function Projects() {
 
                             ${
                               selectedIndex === index
+
                                 ? "w-4 bg-primary"
+
                                 : "w-1.5 bg-muted-foreground/50 group-hover:bg-primary/60"
                             }
                           `}
@@ -1926,7 +2089,7 @@ export function Projects() {
           </div>
 
           {/* ========================================== */}
-          {/* DESKTOP SCROLL DISTANCE */}
+          {/* SCROLL DISTANCE — ALL SCREEN SIZES */}
           {/* ========================================== */}
 
           {scrollMode && (
@@ -1951,6 +2114,7 @@ export function Projects() {
 
           <Button
             asChild
+
             variant="ghost"
 
             className="
@@ -1961,7 +2125,9 @@ export function Projects() {
 
             <a
               href="https://github.com/minyamir"
+
               target="_blank"
+
               rel="noopener noreferrer"
             >
 
