@@ -152,13 +152,24 @@ export function Achievements() {
 
               <div className="relative h-[180px] w-full overflow-hidden sm:h-[240px]">
 
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  loading="eager"
-                  decoding="async"
-                  className="block h-full w-full object-contain transition-transform duration-700 motion-safe:group-hover:scale-105"
-                />
+<img
+  src={photo.src}
+  alt={photo.alt}
+  loading="eager"
+  decoding="async"
+  onLoad={() => {
+    console.log("Image loaded:", photo.src)
+  }}
+  onError={() => {
+    console.error("Image failed:", photo.src)
+  }}
+  className="
+    block h-full w-full
+    object-contain
+    transition-transform duration-700
+    motion-safe:group-hover:scale-105
+  "
+/>
 
                 {/* IMAGE NUMBER */}
 
