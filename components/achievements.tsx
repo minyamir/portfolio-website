@@ -32,7 +32,7 @@ const achievementPhotos = [
     alt: "Hackathon achievement photograph 1",
   },
   {
-    src: "/mine.jpg",
+    src: "/photo2.jpg",
     alt: "Hackathon achievement photograph 2",
   },
 ]
